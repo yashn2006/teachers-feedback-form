@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Figtree", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Core identity palette — Obsidian Slate × Architectural Alabaster */
+  --color-navy: #0F172A;
+  --color-navy-light: #1E293B;
+  --color-navy-deep: #0B1120;
+  --color-navy-tint: #E2E8F0;
+
+  --color-teal: #0B6E75;
+  --color-teal-dark: #08565C;
+  --color-teal-bright: #14B8A6;
+  --color-teal-tint: #E6F4F5;
+  --color-teal-soft: #C6E6E9;
+
+  --color-canvas: #F6F7F9;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F8FAFC;
+  --color-surface-muted: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-border-subtle: rgba(15, 23, 42, 0.08);
+
+  /* Purposeful semantic accents */
+  --color-amber: #B45309;
+  --color-amber-bright: #F59E0B;
+  --color-amber-bg: #FFFBEB;
+  --color-amber-ring: #FDE68A;
+
+  --color-emerald: #047857;
+  --color-emerald-bright: #10B981;
+  --color-emerald-bg: #ECFDF5;
+  --color-emerald-ring: #A7F3D0;
+
+  --color-indigo: #4338CA;
+  --color-indigo-bright: #6366F1;
+  --color-indigo-bg: #EEF2FF;
+  --color-indigo-ring: #C7D2FE;
+
+  --color-rose: #BE123C;
+  --color-rose-bright: #F43F5E;
+  --color-rose-bg: #FFF1F2;
+  --color-rose-ring: #FECDD3;
+
+  /* Status palette (backwards compatible aliases) */
+  --color-status-green: #047857;
+  --color-status-green-bg: #ECFDF5;
+  --color-status-green-text: #047857;
+
+  --color-status-red: #BE123C;
+  --color-status-red-bg: #FFF1F2;
+  --color-status-red-text: #BE123C;
+
+  --color-status-purple: #4338CA;
+  --color-status-purple-bg: #EEF2FF;
+  --color-status-purple-text: #4338CA;
+
+  /* Radii by hierarchy — crisp architectural scale */
+  --radius-sheet: 20px;
+  --radius-panel: 14px;
+  --radius-input: 10px;
+  --radius-pill: 9999px;
+
+  /* Elevation tokens — restrained single-elevation hairline system */
+  --shadow-panel: 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-panel-hover: 0 4px 12px -6px rgba(15, 23, 42, 0.12);
+  --shadow-sheet: 0 24px 64px -16px rgba(15, 23, 42, 0.3), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  --shadow-sidebar: 0 20px 48px -24px rgba(2, 6, 23, 0.55);
+  --shadow-floating: 0 16px 40px -16px rgba(15, 23, 42, 0.25);
+}
+
+@layer base {
+  html {
+    --sidebar-offset: 276px;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-navy);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-navy);
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Route legacy font-mono utilities to Figtree with tabular numerals */
+  .font-mono {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle, unobtrusive scrollbars for data tables and sidebars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15, 23, 42, 0.16) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(15, 23, 42, 0.16);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(15, 23, 42, 0.3);
+  }
+}
+
+/* Signature Obsidian Surface — matte deep slate with subtle architectural grid */
+.obsidian-hero {
+  background-color: #0B1120;
+  background-image:
+    radial-gradient(ellipse 65% 60% at 88% 12%, rgba(11, 110, 117, 0.24) 0%, transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 44px -24px rgba(2, 6, 23, 0.58);
+}
+
+.obsidian-dock {
+  background-color: #0B1120;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 28%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 48px -24px rgba(2, 6, 23, 0.52);
+}
+
+/* Frosted glass surfaces — reserved strictly for bars, tab bar, menus, and sheets */
+.glass-bar,
+.frosted-bar {
+  background-color: rgba(246, 247, 249, 0.86);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+.glass-tab-bar {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.glass-sheet,
+.frosted-sheet {
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: saturate(170%) blur(24px);
+  -webkit-backdrop-filter: saturate(170%) blur(24px);
+}
+
+/* Smooth shimmer skeleton */
+@keyframes sies-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 19, 34, 0.045) 0%,
+    rgba(12, 19, 34, 0.085) 50%,
+    rgba(12, 19, 34, 0.045) 100%
+  );
+  background-size: 200% 100%;
+  animation: sies-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Safe area padding helpers */
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
