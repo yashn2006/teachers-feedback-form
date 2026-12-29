@@ -1,0 +1,14 @@
+.env
+node_modules
+.dev.vars
+.dev.vars.*
+.env.*
+!.env.example
+.env
+.env.*
+!.env.example
+
+node_modules/
+
+# AWS Amplify deployment bundle
+.amplify-hosting/
